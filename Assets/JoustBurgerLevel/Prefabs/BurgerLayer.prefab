@@ -68,7 +68,7 @@ BoxCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: 0, y: -0.0024227053}
+  m_Offset: {x: 0, y: 0}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.5}
@@ -78,7 +78,7 @@ BoxCollider2D:
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
-  m_Size: {x: 1, y: 0.42338875}
+  m_Size: {x: 1.28, y: 0.3}
   m_EdgeRadius: 0
 --- !u!212 &2708042506081467640
 SpriteRenderer:
@@ -129,8 +129,8 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 2671028942280822787, guid: bac0e2b177394914fa218b03aeb2a426, type: 3}
-  m_Color: {r: 0.7610062, g: 0.3278548, b: 0.3278548, a: 1}
+  m_Sprite: {fileID: 21300000, guid: f17244bd33f2ad0606646105742458b8, type: 3}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
@@ -150,7 +150,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 966d2d2a79617704b86422c03f6a97a5, type: 3}
-  m_Name: 
+  m_Name: ''
   m_EditorClassIdentifier: Assembly-CSharp::BurgerLayerHurtbox
   owner: {fileID: 0}
   layer: {fileID: 0}

@@ -1,158 +1,103 @@
-using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.SceneManagement;
 
 public class PlayerController : CharacterBase
 {
-    [Header("Attack")]
-    public Transform attack_point;
-    public Vector2 attack_size = new Vector2(1.6f, 1.2f);
-    public float attack_cooldown = 0.35f;
-    public float attack_invulnerability = 0.15f;
-    public GameObject attack_visual;
-
+    public BurgerSpear spear;
+    public OrderManager orderManager;
+    public int startingHealth = 5;
+    public int Health { get; private set; }
+    public override bool IsAlive => Health > 0;
     private PlayerInputActions actions;
-    private float next_attack_time;
+    private bool frozen;
 
-    protected override void Awake() {
+    protected override void Awake()
+    {
         base.Awake();
+        Health = startingHealth;
+        layers.Clear();
         actions = new PlayerInputActions();
-        on_died += HandleDied;
+        if (spear == null) spear = GetComponentInChildren<BurgerSpear>();
+        if (orderManager == null) orderManager = FindAnyObjectByType<OrderManager>();
     }
 
-    protected override void Start() {
-        base.Start();
-        actions.Player.Enable();
-    }
-
-    private void OnEnable() {
+    private void OnEnable()
+    {
+        if (actions == null) return;
         actions.Player.Move.performed += Move;
         actions.Player.Move.canceled += Move;
-        actions.Player.Jump.performed += Jump;
+        actions.Player.Jump.performed += JumpInput;
         actions.Player.Fire.performed += Attack;
+        actions.Player.Enable();
     }
-
-    private void OnDisable() {
+    private void OnDisable()
+    {
+        if (actions == null) return;
         actions.Player.Move.performed -= Move;
         actions.Player.Move.canceled -= Move;
-        actions.Player.Jump.performed -= Jump;
+        actions.Player.Jump.performed -= JumpInput;
         actions.Player.Fire.performed -= Attack;
-
         actions.Player.Disable();
     }
+    private void OnDestroy() { actions?.Dispose(); }
 
-    private void OnDestroy() {
-        if (actions != null) {
-            actions.Dispose();
-        }
-    }
-
-    private void Move(InputAction.CallbackContext context) {
-        horizontal_move = context.ReadValue<Vector2>().x;
-    }
-
-    private void Jump(InputAction.CallbackContext context) {
-        base.Jump();
-    }
-
-    private void Attack(InputAction.CallbackContext context) {
-
-        if (!IsAlive) {
-            return;
-        }
-
-        if (Time.time < next_attack_time) {
-            return;
-        }
-
-        next_attack_time = Time.time + attack_cooldown;
-
-        if (attack_visual != null) {
-            StartCoroutine(ShowAttackVisual());
-        }
-
-        // Brief protection prevents trading damage in the same frame.
-        GrantInvulnerability(attack_invulnerability);
-
-        PerformAttack();
-    }
-
-    private IEnumerator ShowAttackVisual() {
-        attack_visual.SetActive(true);
-        yield return new WaitForSeconds(0.1f);
-        attack_visual.SetActive(false);
-    }
-
-    private void PerformAttack() {
-        
-        Vector2 attackCenter = attack_point != null ? (Vector2)attack_point.position : (Vector2)transform.position;
-
-        Collider2D[] hits = Physics2D.OverlapBoxAll(attackCenter, attack_size, 0f);
-
-        HashSet<CharacterBase> alreadyHit = new HashSet<CharacterBase>();
-
-        foreach (Collider2D hit in hits) {
-            BurgerLayerHurtbox hurtbox = hit.GetComponent<BurgerLayerHurtbox>();
-
-            if (hurtbox == null) {
-                continue;
-            }
-
-            CharacterBase target = hurtbox.owner != null ? hurtbox.owner : hit.GetComponentInParent<CharacterBase>();
-
-            if (target == null || target == this) {
-                continue;
-            }
-
-            if (!(target is RunningEnemy)) {
-                continue;
-            }
-
-            if (!alreadyHit.Add(target)) {
-                continue;
-            }
-
-            if (target.TryRemoveTopLayer(out BurgerLayerSO stolenLayer)) {
-                HitFlash hit_flash = target.GetComponent<HitFlash>();
-
-                if (hit_flash != null) {
-                    hit_flash.Flash();
-                }
-
-                AddLayer(stolenLayer);
-                string layerName = stolenLayer != null ? stolenLayer.name : "a layer";
-                Debug.Log("Stole " + layerName + ". Player layers: " + LayerCount, this);
-
-                // One enemy per swing only
-                break;
-            }
-        }
-    }
-
-    private void OnCollisionEnter2D(Collision2D collision) {
-        RunningEnemy enemy = collision.collider.GetComponentInParent<RunningEnemy>();
-
-        if (enemy != null) {
-            TakeHit(enemy);
-        }
-    }
-
-    private void HandleDied(CharacterBase character) {
-        horizontal_move = 0f;
-        move_speed = 0f;
-
-        if (rigidbody != null) {
-            rigidbody.linearVelocity = Vector2.zero;
-        }
-
-        Debug.Log("Player has no burger layers left.", this);
-    }
-
-    private void OnDrawGizmosSelected()
+    protected override void Update()
     {
-        Vector3 center = attack_point != null ? attack_point.position : transform.position;
-        Gizmos.color = Color.red;
-        Gizmos.DrawWireCube(center, attack_size);
+        if (Keyboard.current != null && Keyboard.current.rKey.wasPressedThisFrame)
+        { SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex); return; }
+        if (!IsAlive || (orderManager != null && orderManager.IsComplete))
+        {
+            if (!frozen && rigidbody != null)
+            { frozen = true; rigidbody.linearVelocity = Vector2.zero; rigidbody.simulated = false; }
+            return;
+        }
+        base.Update();
+        if (rigidbody != null && rigidbody.position.y > 9.2f)
+        {
+            rigidbody.position = new Vector2(rigidbody.position.x, 9.2f);
+            rigidbody.linearVelocityY = Mathf.Min(0f, rigidbody.linearVelocityY);
+        }
+        if (rigidbody != null && rigidbody.position.y < -11f)
+        {
+            rigidbody.position = new Vector2(0f, -5.5f);
+            rigidbody.linearVelocity = Vector2.zero;
+            GrantInvulnerability(1f);
+        }
+        if (Keyboard.current != null && spear != null)
+        {
+            if (Keyboard.current.qKey.wasPressedThisFrame) spear.DiscardLast();
+            if (Keyboard.current.cKey.wasPressedThisFrame) spear.ClearCargo();
+        }
+    }
+    private void Move(InputAction.CallbackContext context) { horizontal_move = context.ReadValue<Vector2>().x; }
+    private void JumpInput(InputAction.CallbackContext context) { Jump(); }
+    protected override void Jump()
+    {
+        if (IsAlive && rigidbody != null && (orderManager == null || !orderManager.IsComplete))
+            rigidbody.linearVelocityY = jump_force;
+    }
+    private void Attack(InputAction.CallbackContext context)
+    { if (IsAlive && spear != null) spear.Thrust(); }
+
+    private void OnCollisionEnter2D(Collision2D collision)
+    {
+        var enemy = collision.collider.GetComponentInParent<RunningEnemy>();
+        if (enemy != null) TakeHit(enemy);
+    }
+    public override bool TakeHit(CharacterBase source)
+    {
+        if (!IsAlive || Time.time < invulnerable_until || (orderManager != null && orderManager.IsComplete)) return false;
+        Health--;
+        GrantInvulnerability(invulnerable_time);
+        knockback_until = Time.time + 0.2f;
+        float direction = source != null && source.transform.position.x > transform.position.x ? -1f : 1f;
+        if (rigidbody != null) rigidbody.linearVelocity = new Vector2(direction * 5f, 4f);
+        var flash = GetComponent<HitFlash>();
+        if (flash != null) flash.Flash();
+        if (orderManager != null) orderManager.SetFeedback(IsAlive
+            ? "Body collision! Aim the spear tip at layers from a safe distance."
+            : "OUT OF HEALTH. Press R to restart.");
+        return true;
     }
 }

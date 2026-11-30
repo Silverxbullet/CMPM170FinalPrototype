@@ -1,93 +1,102 @@
-JOUST + BURGERTIME — LEVEL BLOCKOUT
+# CMPM170FinalPrototype — Skewer & Serve
 
-OPEN THE COMPLETE PROJECT
-1. Extract this zip first.
-2. Unity Hub > Projects > Add > Add project from disk. Select JoustBurger-Level
-   (the folder containing Assets, Packages and ProjectSettings).
-3. Open with Unity 6.6.4 (6000.6.4f1) + Universal RP 17.6.0.
-   Let Package Manager finish resolving URP before opening the scene.
-4. Double-click Assets/JoustBurgerLevel/Scenes/Arena_Level.unity.
-5. Use a 16:10 Game view for the reference framing. Other aspect ratios fit the arena.
+Unity **6.6.4 (6000.6.4f1)**, Universal 2D / URP **17.6.0**.
 
-ADD TO YOUR GROUP'S EXISTING UNIVERSAL 2D PROJECT
-1. Use Assets > Import Package > Custom Package and select ArenaLevel.unitypackage.
-2. Import all selected files, then open the Arena_Level scene.
-   The import package includes the scene, camera script, prefab, sprite and materials.
-   It deliberately excludes project-wide renderer assets and ProjectSettings,
-   so your group's existing Universal 2D renderer and project settings stay in use.
-3. To add ONLY the arena to an existing scene, drag
-   Assets/JoustBurgerLevel/Prefabs/Arena_Level.prefab into its Hierarchy.
-   The prefab has no camera. Frame its bounds from (-16,-10) to (16,10).
-   Keep one camera and use an orthographic size of 10 for a 16:10 view.
+Open `Assets/JoustBurgerLevel/Scenes/Arena_Level.unity` and press **Play**.
+Everything is connected in the saved scene; no generation or Inspector setup is needed.
 
-WHAT IS INCLUDED
-- Seven raised ledges positioned from the supplied Joust reference.
-- One continuous ground platform replacing all bottom hazards and UI space.
-- Eight enabled, non-trigger BoxCollider2D components; all platforms are static.
-- Flat brown blockout sprites with gold top edges; original screenshot art is not used.
-- A reusable arena prefab and three empty spawn markers for later integration.
-- Horizontal wrapping arena, boundary markers, and an opt-in component for future actors.
-- Every platform is already saved in the scene and prefab.
-  There is no generate button or runtime level creation.
+## Goal
 
-EDIT THE LEVEL
-Expand Arena_Level > Platforms in the Hierarchy. Select a named platform and edit
-Transform position or scale. Its BoxCollider2D and surface highlight scale with it.
-Each platform's collider is a 1 x 1 local box, matching its solid rectangular sprite.
-Ground covers X=-16 to X=16 and its top is Y=-7.2.
-No special layer names are required; all objects use Default for easy merging.
+Skewer individual layers from moving enemy burgers. Collect them in the order
+shown at the top right, starting with the bottom bun. Walk your player's BODY
+into either green side counter to deliver the layers. Both counters feed the
+same designated burger, which assembles on the plate in the lower center.
 
-COLLISION INTEGRATION
-Your player/enemy needs a Collider2D plus a Dynamic Rigidbody2D, with Simulated on.
-Use 2D physics components throughout. Confirm its layer collides with Default in
-Project Settings > Physics 2D. Test by dropping it above the center of any platform.
-The platforms are solid on the top, underside and sides. They are not one-way.
-For one-way ledges later, add PlatformEffector2D and enable Used By Effector.
-The left and right arena edges are open for horizontal wrapping.
+You can deliver the full burger at once or correctly ordered portions over
+multiple trips. Only a complete match for the next portion is accepted. A bad
+batch stays on the spear and does not change the order's progress. Every required
+layer must be delivered before the level-complete message appears.
 
-SCREEN WRAPPING (NO PLAYER NEEDED TO SET UP)
-Arena_Level > ScreenWrapping already contains HorizontalWrapArena with boundary
-markers at X=-16 and X=16. Select it with Scene gizmos enabled to see cyan edges.
-This setup is present in both the scene and reusable arena prefab.
+## Controls
 
-When your team adds a player or enemy:
-1. Add ScreenWrapTarget2D to the SAME GameObject as its Rigidbody2D.
-2. If there is one active arena in that scene, it is found automatically.
-   Otherwise drag ScreenWrapping into the target component's Arena field.
-3. The actor's Rigidbody2D center crossing either edge teleports it to the other
-   side. Height, rotation, linear velocity and spin are preserved. Overshoot is
-   retained, including crossing multiple arena widths in one frame.
+| Control | Action |
+| --- | --- |
+| A/D or Left/Right arrows | Move |
+| Space (tap repeatedly) | Jump/flap, including in midair |
+| Mouse | Aim the spear |
+| Touch a layer with the arrow tip | Automatically skewer that exact layer |
+| Left click | Briefly extend/thrust the spear |
+| Q | Discard the most recently collected layer |
+| C | Empty the spear |
+| R | Restart with a newly randomized order |
 
-Only opted-in actors wrap. Platforms and ordinary ingredients stay in place.
-Wrapping uses world positions, independent of Game view size; top/bottom do not wrap.
-Markers can be moved to change the arena limits. Keep LeftBoundary left of RightBoundary.
-Wrapping runs in LateUpdate after normal movement. A custom manual physics loop can
-call ScreenWrapTarget2D.WrapNow() immediately after simulating.
-This is a teleport at the body's center; it does not draw a duplicate sprite at
-both edges. Keep future spawn/landing areas clear at the matching height across
-the seam, because destination platform collisions still apply normally.
+The cargo panel lists collection/delivery order. On the spear, the first layer
+sits closest to the player's hand and newer layers stack toward the tip. The
+spear holds eight layers. Body collisions with enemies cost health; using the
+tip from a distance is safer. Screen wrapping remains enabled at the side edges.
 
-TEST WITHOUT CREATING A PLAYER
-With Play Mode stopped, run Tools > Prototype Final Project > Test Screen Wrapping.
-The check uses temporary objects in a separate empty scene, tests both directions,
-height, momentum, high-speed overshoot and component binding, then removes them.
-A success message appears in the Console. It does not save a player or test body.
+## Ingredients and randomization
 
-SCOPE
-This is the level only. Player controls, flapping, enemies, ladders, ingredients,
-scoring, lava, and other game mechanics are left for the team to add.
-Play currently shows the stationary arena, which is expected.
+| Ingredient | Color |
+| --- | --- |
+| Bottom/top bun | Tan |
+| Lettuce | Green |
+| Cheese | Yellow |
+| Meat | Brown |
+| Onion | Purple |
+| Tomato | Red |
 
-CHECKS
-Checked serialized scene/prefab object references, matching visual/collider bounds,
-eight solid colliders, wrapping boundary/component wiring, URP shader GUIDs and zip contents.
-The supplied Unity wrapping checks still need to be run in the Editor.
-Retargeted to Unity 6.6.4 (6000.6.4f1, revision 12bfff696524), with URP 17.6.0.
-Unity Editor is not installed in the creation environment, so an Editor import,
-Play Mode test and build have not been run here. Run the drop test above in Unity.
+The order is a randomized 4–6 layer burger. Enemy stacks are randomized 4–7 layer
+burgers. Both always start with a bottom bun and end with a top bun, with only
+fillings in between. Lists and checks consistently run bottom-to-top.
 
-TEMPLATE / PACKAGE REFERENCES
-Project settings derive from Unity's official 2D project template.
-The 2D renderer configuration uses Unity's Universal 2D template fields and Unity 6
-URP source definitions. Unity packages retain their respective Unity licenses.
-https://docs.unity.com/en-us/engine/6000.6/manual/unity2d/2d-game-development/setup-project-2d-game
+Enemy filling order and extra fillings vary. New enemies include enough of the
+remaining required fillings (including duplicates) to keep the order achievable.
+There are at most six enemies; the spawner refreshes a depleted supply when
+needed. The order stays fixed until completion/restart. Completion stops movement
+and further spawning; R begins a fresh round.
+
+## Integration notes
+
+- `BurgerSpear`: mouse aiming, cargo, actual-layer pickup and thrust.
+- `SpearTipCollector`: routes the tip's 2D trigger contacts to the spear.
+- `CharacterBase.TryRemoveLayer`: atomically removes the contacted layer, blocks
+  double collection, and closes the gap in the enemy's stack.
+- `BurgerSubmitCollider`: both existing `TrySubmitOrder(...)` overloads remain;
+  walking into a counter calls submission automatically. The GameObject overload's
+  inverted `TryGetComponent` condition has been fixed.
+- `OrderManager`: randomized order, atomic partial/full delivery, progress and win.
+- `BurgerOrderShower`: colored requirement panel, marked NEXT and DONE.
+- `BurgerAssemblyDisplay`: builds the designated burger after accepted deliveries.
+- `BurgerRecipeRules` / `BurgerOrderProgress`: testable recipe and delivery rules.
+- `LayerType`: original serialized IDs retained (top bun 0, bottom bun 1, meat 2).
+- The static `Arena_Level.prefab` is still the reusable environment. Launch the
+  saved **scene** for the fully wired gameplay prototype.
+
+All ingredient ScriptableObjects, colors, sprites, spawn references, spear
+components, submission triggers, and UI references are already assigned. World
+previews, carried layers and assembled layers do not act as physical obstacles.
+
+## Checks
+
+Compiled and executed the shared recipe/delivery rules: **140,162 assertions
+passed across 10,000 randomized orders/enemy recipes**. Checked every C# file's
+syntax, serialized scene/prefab references, local asset links and metadata.
+
+In Unity, run **Tools > Burger Prototype > Check Recipe and Delivery Rules** to
+repeat the same rules checks. The wrapping checks remain available under
+Tools > Prototype Final Project.
+
+**Unity Editor is unavailable in the creation environment.** A full Unity import,
+Play Mode test, and build have not been run here. Before merging, check in Play:
+
+1. The order preview and enemy stacks show the seven correctly colored layers.
+2. The mouse turns the arrow; the tip collects the exact layer it touches.
+3. Cargo follows the spear and the cargo panel agrees with its collection order.
+4. A correct partial batch delivers at either side; a wrong batch stays unchanged.
+5. Deliver the final top bun: the designated burger completes and the win appears.
+6. Q/C recover from mistakes; R resets cargo, health, progress and random recipes.
+7. Body collisions damage the player; side wrapping still works.
+
+Commit `Assets/`, `Packages/`, `ProjectSettings/`, and the existing `.gitignore`.
+Include `.meta` files. Keep generated Library/Temp/Logs/build folders out of Git.

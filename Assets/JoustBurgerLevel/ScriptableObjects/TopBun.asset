@@ -12,5 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6bb8daa47e4394642bf4da85a71d33a7, type: 3}
   m_Name: TopBun
   m_EditorClassIdentifier: Assembly-CSharp::BurgerLayerSO
-  sprite: {fileID: 9116547436135619854, guid: 296b5cdb0d8c42348a7d7d2070572efa, type: 3}
-  name: TopBun
+  sprite: {fileID: 21300000, guid: dbe2a80910ed43412119ccbfea22d7fa, type: 3}
+  type: 0
+  name: Top bun
+  height: 0.44

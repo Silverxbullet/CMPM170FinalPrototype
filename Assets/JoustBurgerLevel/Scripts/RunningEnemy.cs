@@ -4,6 +4,17 @@ using System.Collections.Generic;
 
 public class RunningEnemy : CharacterBase
 {
+    public OrderManager orderManager;
+
+    protected override void Update() {
+        if (orderManager != null && orderManager.IsComplete) {
+            if (rigidbody != null) { rigidbody.linearVelocity = Vector2.zero; rigidbody.simulated = false; }
+            return;
+        }
+        base.Update();
+        if (rigidbody != null && rigidbody.position.y < -12f) Destroy(gameObject);
+    }
+
     protected override void Awake() {
         base.Awake();
         horizontal_move = 1f;

@@ -30,7 +30,7 @@ public class CharacterBase : MonoBehaviour
         get { return active_layers.Count; }
     }
 
-    public bool IsAlive {
+    public virtual bool IsAlive {
         get { return active_layers.Count > 0; }
     }
 
@@ -47,7 +47,7 @@ public class CharacterBase : MonoBehaviour
         }
     }
 
-    protected void Update() {
+    protected virtual void Update() {
         CheckGrounded();
 
         if (rigidbody != null && Time.time >= knockback_until) {
@@ -57,9 +57,8 @@ public class CharacterBase : MonoBehaviour
 
 
     public void Init(List<BurgerLayerSO> layers) {
-        foreach (BurgerLayerSO layer in layers) {
-            this.layers.Add(layer);
-        }
+        this.layers.Clear();
+        if (layers != null) this.layers.AddRange(layers);
     }
 
     public void AddLayer(BurgerLayerSO layer) {
@@ -86,40 +85,48 @@ public class CharacterBase : MonoBehaviour
 
         SpriteRenderer spriteRenderer = newLayer.GetComponent<SpriteRenderer>();
         if (spriteRenderer != null) {
-            spriteRenderer.sprite = layer.sprite;
+            layer.ApplyTo(spriteRenderer);
+            spriteRenderer.sortingOrder = 3;
         }
 
+        BoxCollider2D collider = newLayer.GetComponent<BoxCollider2D>();
+        if (collider != null) {
+            collider.size = new Vector2(1.28f, layer.height);
+            collider.offset = Vector2.zero;
+        }
         active_layers.Add(newLayer);
         RestackLayers();
     }
 
     public bool TryRemoveTopLayer(out BurgerLayerSO removedLayer) {
         removedLayer = null;
+        return active_layers.Count > 0 && TryRemoveLayer(
+            active_layers[active_layers.Count - 1].GetComponent<BurgerLayerHurtbox>(), out removedLayer);
+    }
 
-        if (active_layers.Count == 0) {
-            return false;
-        }
-
-        int topIndex = active_layers.Count - 1;
-        GameObject topLayer = active_layers[topIndex];
-
-        BurgerLayerHurtbox hurtbox = topLayer.GetComponent<BurgerLayerHurtbox>();
-        if (hurtbox != null) {
-            removedLayer = hurtbox.layer;
-        }
-
-        active_layers.RemoveAt(topIndex);
-        Destroy(topLayer);
+    // Remove the actual layer touched by the spear, not a different top layer.
+    public bool TryRemoveLayer(BurgerLayerHurtbox hit, out BurgerLayerSO removedLayer) {
+        removedLayer = null;
+        if (hit == null || hit.owner != this || hit.layer == null ||
+            !active_layers.Remove(hit.gameObject)) return false;
+        removedLayer = hit.layer;
+        hit.layer = null;
+        hit.gameObject.SetActive(false); // prevent duplicate pickups before Destroy runs
+        Destroy(hit.gameObject);
         RestackLayers();
-
-        if (active_layers.Count == 0 && on_died != null) {
-            on_died(this);
-        }
-
+        if (active_layers.Count == 0) on_died?.Invoke(this);
         return true;
     }
 
-    public bool TakeHit(CharacterBase source) {
+    public bool ContainsLayerType(LayerType type) {
+        foreach (var view in active_layers) {
+            var hit = view != null ? view.GetComponent<BurgerLayerHurtbox>() : null;
+            if (hit != null && hit.layer != null && hit.layer.type == type) return true;
+        }
+        return false;
+    }
+
+    public virtual bool TakeHit(CharacterBase source) {
         if (Time.time < invulnerable_until) {
             return false;
         }
@@ -166,7 +173,7 @@ public class CharacterBase : MonoBehaviour
 
         foreach (GameObject activeLayer in active_layers) {
             BoxCollider2D layerCollider = activeLayer.GetComponent<BoxCollider2D>();
-            float layerHeight = layerCollider != null ? layerCollider.size.y : 0.25f;
+            float layerHeight = layerCollider != null ? layerCollider.size.y : 0.3f;
 
             nextY += layerHeight * 0.5f;
             activeLayer.transform.localPosition = new Vector3(burger_layer_origin.localPosition.x, nextY, 0f);
