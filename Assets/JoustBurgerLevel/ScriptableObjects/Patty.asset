@@ -13,4 +13,5 @@ MonoBehaviour:
   m_Name: Patty
   m_EditorClassIdentifier: Assembly-CSharp::BurgerLayerSO
   sprite: {fileID: 2671028942280822787, guid: bac0e2b177394914fa218b03aeb2a426, type: 3}
+  type: 2
   name: Patty
