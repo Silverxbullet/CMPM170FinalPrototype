@@ -13,12 +13,20 @@ public sealed class BurgerSpear : MonoBehaviour
     public Transform cargoOrigin;
     public int capacity = 8;
     public float pickupCooldown = 0.24f;
+
+    [Header("Spear Reach")]
+    public float restLength = 1.15f;
+    public float thrustExtension = 0.55f;
+    public LayerMask groundLayer;
+    public float groundSpacing = 0.18f;
+
     private readonly List<BurgerLayerSO> cargo = new List<BurgerLayerSO>();
     private readonly List<GameObject> views = new List<GameObject>();
     private float nextPickupTime;
     private float thrustUntil;
     private float nextThrust;
     private Camera viewCamera;
+
     public int Count => cargo.Count;
     public int Revision { get; private set; }
     public IReadOnlyList<BurgerLayerSO> Cargo => cargo.AsReadOnly();
@@ -27,6 +35,7 @@ public sealed class BurgerSpear : MonoBehaviour
     {
         if (player == null) player = GetComponentInParent<PlayerController>();
         if (orderManager == null) orderManager = FindAnyObjectByType<OrderManager>();
+        if (player != null) groundLayer = player.ground_layer;
         viewCamera = Camera.main;
     }
 
@@ -44,7 +53,18 @@ public sealed class BurgerSpear : MonoBehaviour
             direction = Gamepad.current.rightStick.ReadValue();
         if (direction.sqrMagnitude > 0.01f)
             transform.rotation = Quaternion.Euler(0f, 0f, Mathf.Atan2(direction.y, direction.x) * Mathf.Rad2Deg);
-        float length = 2.8f + (Time.time < thrustUntil ? 0.65f : 0f);
+        float wantedLength = restLength;
+        if (Time.time < thrustUntil)
+        {
+            wantedLength += thrustExtension;
+        }
+        float length = wantedLength;
+
+        RaycastHit2D groundHit = Physics2D.Raycast(transform.position, transform.right, wantedLength, groundLayer);
+        if (groundHit.collider != null)
+        {
+            length = Mathf.Max(0f, groundHit.distance - groundSpacing);
+        }
         if (tip != null) tip.localPosition = new Vector3(length, 0f, 0f);
         if (shaft != null)
         {

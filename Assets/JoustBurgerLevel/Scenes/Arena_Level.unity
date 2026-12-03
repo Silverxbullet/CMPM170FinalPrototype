@@ -8,7 +8,7 @@ OcclusionCullingSettings:
     smallestOccluder: 5
     smallestHole: 0.25
     backfaceThreshold: 100
-  m_SceneGUID: 0
+  m_SceneGUID: 00000000000000000000000000000000
   m_OcclusionCullingData: {fileID: 0}
 --- !u!104 &2
 RenderSettings:
@@ -2220,8 +2220,8 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 6112a5b03ea4c742edddfa83ac7dc0c0, type: 3}
-  m_Name: ''
-  m_EditorClassIdentifier: ''
+  m_Name: 
+  m_EditorClassIdentifier: 
   leftBoundary: {fileID: 1241}
   rightBoundary: {fileID: 1251}
   gizmoHeight: 20
@@ -2357,7 +2357,7 @@ Camera:
   far clip plane: 1000
   field of view: 34
   orthographic: 1
-  orthographic size: 10
+  orthographic size: 18.193363
   m_Depth: -1
   m_CullingMask:
     serializedVersion: 2
@@ -2391,8 +2391,8 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: a79441f348de89743a2939f4d699eac1, type: 3}
-  m_Name: ''
-  m_EditorClassIdentifier: ''
+  m_Name: 
+  m_EditorClassIdentifier: 
   m_RenderShadows: 1
   m_RequiresDepthTextureOption: 2
   m_RequiresOpaqueTextureOption: 2
@@ -2435,8 +2435,8 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 988219448bcc3af0e5a8b52b00886e00, type: 3}
-  m_Name: ''
-  m_EditorClassIdentifier: ''
+  m_Name: 
+  m_EditorClassIdentifier: 
   arenaWidth: 32
   arenaHeight: 20
 --- !u!1 &52947559
@@ -2528,7 +2528,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: a2f6e8690b214d24c9b6eed514e38821, type: 3}
-  m_Name: ''
+  m_Name: 
   m_EditorClassIdentifier: '::'
   player: {fileID: 2145604386}
   orderManager: {fileID: 632271089}
@@ -2574,7 +2574,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 99d05c2a9f1ed504299dbc78deb1efbf, type: 3}
-  m_Name: ''
+  m_Name: 
   m_EditorClassIdentifier: '::'
   middleLayers:
   - {fileID: 11400000, guid: 0d5078da9fca79e41a94ca069b8ca07c, type: 2}
@@ -2661,7 +2661,7 @@ RectTransform:
   m_GameObject: {fileID: 1021660617}
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalScale: {x: 0, y: 0, z: 0}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 1119969428}
@@ -2718,7 +2718,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 4549512e77ca73f44ac55bfec5dfd758, type: 3}
-  m_Name: ''
+  m_Name: 
   m_EditorClassIdentifier: '::'
   orderShowingPoint: {fileID: 2016724204}
   layerPrefab: {fileID: 134863712837076670, guid: 03bf513cfe0064f4b81d6560d65e6691, type: 3}
@@ -2873,7 +2873,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 9a72214bb2775984f8fcb52fe3681a63, type: 3}
-  m_Name: ''
+  m_Name: 
   m_EditorClassIdentifier: '::'
   manager: {fileID: 632271089}
 --- !u!1 &1843232070
@@ -3026,7 +3026,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 9a72214bb2775984f8fcb52fe3681a63, type: 3}
-  m_Name: ''
+  m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BurgerSubmitCollider
   manager: {fileID: 632271089}
 --- !u!1 &1862286037
@@ -3071,7 +3071,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 8ea615c3d90e2eb4a9e0ba96cb6c6226, type: 3}
-  m_Name: ''
+  m_Name: 
   m_EditorClassIdentifier: '::'
   enemy_prefabs:
   - {fileID: 2496261201373948870, guid: b6948d3e035753c47bb9ce0522c98e59, type: 3}
@@ -3091,9 +3091,9 @@ MonoBehaviour:
   spawn_interval: 4
   min_layers: 4
   max_layers: 7
-  orderManager: {fileID: 632271089}
   initial_enemies: 3
   max_enemies: 6
+  orderManager: {fileID: 632271089}
 --- !u!1 &1998567739
 GameObject:
   m_ObjectHideFlags: 0
@@ -3392,7 +3392,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: eb7b6f7777a50c447a77a972deb9a9e8, type: 3}
-  m_Name: ''
+  m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerController
   move_speed: 6
   jump_force: 14
@@ -3406,9 +3406,9 @@ MonoBehaviour:
   burger_layer_origin: {fileID: 52947560}
   layers: []
   BurgerLayerPrefab: {fileID: 134863712837076670, guid: 03bf513cfe0064f4b81d6560d65e6691, type: 3}
-  startingHealth: 5
-  orderManager: {fileID: 632271089}
   spear: {fileID: 8000000012}
+  orderManager: {fileID: 632271089}
+  startingHealth: 5
 --- !u!114 &2145604387
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3419,7 +3419,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 82f5d5695c031eecdbbe690ae23c761b, type: 3}
-  m_Name: ''
+  m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PrototypeFinalProject.ScreenWrapTarget2D
   arena: {fileID: 1234}
 --- !u!114 &2145604388
@@ -3432,25 +3432,10 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 21903ab669a5b4642b841c83471bde3d, type: 3}
-  m_Name: ''
+  m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::HitFlash
   flash_color: {r: 1, g: 0, b: 0, a: 1}
   flash_duration: 0.12
---- !u!1660057539 &9223372036854775807
-SceneRoots:
-  m_ObjectHideFlags: 0
-  m_Roots:
-  - {fileID: 1011}
-  - {fileID: 1261}
-  - {fileID: 502258435}
-  - {fileID: 632271090}
-  - {fileID: 1021660620}
-  - {fileID: 1208230938}
-  - {fileID: 1843232073}
-  - {fileID: 1862286038}
-  - {fileID: 2016724204}
-  - {fileID: 2145604383}
-  - {fileID: 8000000015}
 --- !u!1 &8000000001
 GameObject:
   m_ObjectHideFlags: 0
@@ -3706,11 +3691,11 @@ BoxCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: 0.34, y: 0}
+  m_Offset: {x: 0, y: 0}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.5}
-    oldSize: {x: 1, y: 1}
+    oldSize: {x: 1, y: 0.75}
     newSize: {x: 1, y: 1}
     adaptiveTilingThreshold: 0.5
     drawMode: 0
@@ -3759,7 +3744,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 0132b96a0abefd307b392beee0b7102f, type: 3}
-  m_Name: ''
+  m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BurgerSpear
   player: {fileID: 2145604386}
   orderManager: {fileID: 632271089}
@@ -3769,6 +3754,12 @@ MonoBehaviour:
   cargoOrigin: {fileID: 8000000011}
   capacity: 8
   pickupCooldown: 0.24
+  restLength: 1.15
+  thrustExtension: 0.55
+  groundLayer:
+    serializedVersion: 2
+    m_Bits: 0
+  groundSpacing: 0.18
 --- !u!114 &8000000013
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3779,7 +3770,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 361a2112df8ee239e57ef5f72e0ad0cf, type: 3}
-  m_Name: ''
+  m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SpearTipCollector
   spear: {fileID: 8000000012}
 --- !u!1 &8000000014
@@ -3917,7 +3908,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: aed7188812b7d0e7ecf46070fe3135b6, type: 3}
-  m_Name: ''
+  m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BurgerAssemblyDisplay
   manager: {fileID: 632271089}
   layerPrefab: {fileID: 134863712837076670, guid: 03bf513cfe0064f4b81d6560d65e6691, type: 3}
@@ -3953,3 +3944,18 @@ Transform:
   m_Children: []
   m_Father: {fileID: 1191}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1660057539 &9223372036854775807
+SceneRoots:
+  m_ObjectHideFlags: 0
+  m_Roots:
+  - {fileID: 1011}
+  - {fileID: 1261}
+  - {fileID: 502258435}
+  - {fileID: 632271090}
+  - {fileID: 1021660620}
+  - {fileID: 1208230938}
+  - {fileID: 1843232073}
+  - {fileID: 1862286038}
+  - {fileID: 2016724204}
+  - {fileID: 2145604383}
+  - {fileID: 8000000015}
